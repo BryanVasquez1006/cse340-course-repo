@@ -216,3 +216,24 @@ VALUES
     (14, 2), -- Community Health Awareness Day: Community Service
     (14, 4), -- Community Health Awareness Day: Health & Wellness
     (15, 2); -- Clothing Donation Campaign: Community Service
+
+
+    CREATE TABLE roles (
+	role_id SERIAL PRIMARY KEY,
+	role_name VARCHAR(50) UNIQUE NOT NULL,
+	role_description TEXT
+);
+
+INSERT INTO roles (role_name, role_description)
+VALUES
+    ('user', 'Regular user role with basic access'),
+    ('admin', 'Administrator role with full access');
+
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role_id INTEGER REFERENCES roles(role_id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
