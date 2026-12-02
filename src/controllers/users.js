@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt'
-import { createNewUser, findUserByEmail, authenticateUser } from '../models/users.js'
+import { createNewUser, findUserByEmail, authenticateUser, getAllUsers } from '../models/users.js'
 import { validationResult, body} from 'express-validator';
     
 
@@ -75,7 +75,7 @@ const processLogout = (req, res) => {
 }
 
 const requireLogin = (req, res, next) => {
-    if (!req.session.user || !req.session) {
+    if (!req.session || !req.session.user) {
         req.flash('error', 'Login required');
         return res.redirect('/login');
     }
@@ -84,7 +84,8 @@ const requireLogin = (req, res, next) => {
 
 const showDashboard = (req, res) => {
     const {name, email} = req.session.user;
-    res.render('dashboard', { title: 'Dashboard', name, email });
+    const role = req.session.user.role_name;
+    res.render('dashboard', { title: 'Dashboard', name, email, role });
 }
 
 //Role check middleware
@@ -92,21 +93,37 @@ const requireRole = (role) => {
     return (req, res, next) => {
         
         //Check if user is logged in first
-        if (!req.session || !req.session.user) {
+        if (!req.session || !req.session.user ) {
             req.flash('error', 'You must be logged in to access this page');
             return res.redirect('/login');
         }
         //Check if user's role matches required role
         if (req.session.user.role_name !== role) {
             req.flash('error', 'You do not have permission to access this page');
-            return res.redirect('/');
+            return res.redirect('/dashboard');
         }
         //User has correct role, continue
         next();
     }
 }
 
-export { showUserRegistrationForm, processUserRegistrationForm, registerUserValidation, showLoginForm, processLoginForm, processLogout, requireLogin, requireRole, showDashboard }
+const showUsersPage = async (req, res) => {
+    const users = await getAllUsers();
+    const title = 'Registered Users';
+    res.render('users', { title, users });
+}
+
+export {
+     showUserRegistrationForm,
+     processUserRegistrationForm,
+     registerUserValidation, showLoginForm,
+     processLoginForm,
+     processLogout,
+     requireLogin,
+     requireRole,
+     showDashboard,
+     showUsersPage
+     }
 
 
 

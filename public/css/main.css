@@ -414,6 +414,75 @@ main form button[type="submit"]:focus-visible {
     outline-offset: 3px;
 }
 
+/* =========================
+   Users Table
+========================= */
+
+.users-table {
+    width: 100%;
+    max-width: 1000px;
+    margin: 2rem auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Table header */
+.users-table th {
+    background-color: var(--color-primary, #2563eb);
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 1rem 1.25rem;
+}
+
+/* Table cells */
+.users-table td {
+    padding: 1rem 1.25rem;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+/* Alternating rows */
+.users-table tr:nth-child(even) td {
+    background-color: #f8fafc;
+}
+
+/* Hover effect */
+.users-table tr:hover td {
+    background-color: #edf2f7;
+    transition: background-color 0.2s ease;
+}
+
+/* Remove last border */
+.users-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Role column */
+.users-table td:last-child {
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+    .users-table {
+        font-size: 0.85rem;
+        margin: 1rem auto;
+    }
+
+    .users-table th,
+    .users-table td {
+        padding: 0.75rem 0.5rem;
+    }
+}
+
 /* Responsive forms */
 @media (max-width: 768px) {
     main form {

@@ -44,6 +44,7 @@ import {
   showDashboard,
   requireLogin,
   requireRole,
+  showUsersPage,
 } from "./controllers/users.js";
 
 const router = express.Router();
@@ -95,6 +96,8 @@ router.post(
   organizationValidation,
   processEditOrganizationForm,
 );
+
+router.get("/users", requireAdmin, showUsersPage);
 
 // ==========================================
 // PROJECTS
