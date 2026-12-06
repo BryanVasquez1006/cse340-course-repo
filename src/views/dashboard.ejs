@@ -5,9 +5,29 @@
     <h2>Dashboard</h2>
     <p>Welcome to your dashboard <strong><%= name %></strong></p>
     <p>Your email: <%= email %></p>
-    <% if (role === 'admin') { %>
+    <% if (role_name === 'admin') { %>
         <p><a href="/users">Manage Registered Users</a></p>
     <% } %>
+
+    <section class="volunteer-projects">
+        <h2>My Volunteer Projects</h2>
+        <% if (volunteerProjects.length === 0) { %>
+           <p>You are not volunteering for any projects yet.</p>
+           <a href="/projects">Browse Available Projects</a>
+        <% } else { %>
+            <ul>
+                <% volunteerProjects.forEach(project => { %>
+                    <li>
+                        <a href="/project/<%= project.project_id %>"><%= project.title %></a>
+                        <form action="/project/<%= project.project_id %>/volunteer/remove" method="POST">
+                            <input type="hidden" name="source" value="dashboard">
+                            <button type="submit" class="vol-remove">Remove</button>
+                        </form>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } %>
+    </section>
 
 </main>
 <%- include('partials/footer') %>

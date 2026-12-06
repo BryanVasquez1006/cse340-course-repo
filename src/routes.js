@@ -47,6 +47,8 @@ import {
   showUsersPage,
 } from "./controllers/users.js";
 
+import { processAddVolunteer, processRemoveVolunteer } from "./controllers/volunteers.js";
+
 const router = express.Router();
 const requireAdmin = requireRole("admin");
 
@@ -106,6 +108,8 @@ router.get("/users", requireAdmin, showUsersPage);
 // Public routes
 router.get("/projects", showProjectsPage);
 router.get("/project/:id", showProjectDetailsPage);
+router.post("/project/:id/volunteer", requireLogin, processAddVolunteer);
+router.post("/project/:id/volunteer/remove", requireLogin, processRemoveVolunteer);
 
 // Admin routes
 router.get("/new-project", requireAdmin, showNewProjectForm);

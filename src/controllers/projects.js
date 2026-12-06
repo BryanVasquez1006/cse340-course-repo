@@ -2,7 +2,7 @@ import {getUpcomingProjects, getProjectDetails, createProject, updateProject} fr
 import {getCategoriesByProjectId} from "../models/categories.js";
 import {getAllOrganizations} from "../models/organizations.js";
 import {body, validationResult} from "express-validator";
-
+import {isUserVolunteering} from "../models/volunteers.js";
 
 const projectValidation = [
    body('title').notEmpty().withMessage('Title is required').isLength({min: 3, max: 200}).withMessage('Title must be between 3 and 200 characters'),
@@ -21,6 +21,7 @@ const showProjectsPage = async (req, res) => {
 };
 
 const showProjectDetailsPage = async (req, res, next) => {
+    let isVolunteering = false;
     const projectId = req.params.id // Get the project ID from the request parameters
     const projectDetails = await getProjectDetails(projectId); // Get the project details from the model
 
@@ -30,12 +31,17 @@ const showProjectDetailsPage = async (req, res, next) => {
       return next(err);
     }
 
+    if (req.session && req.session.user) {
+      isVolunteering = await isUserVolunteering(projectId, req.session.user.user_id);
+    }
+
     const categories = await getCategoriesByProjectId(projectId); // Get the categories associated with the project
     
     res.render("project", { 
       title: projectDetails.title,
       projectDetails,
-      categories
+      categories,
+      isVolunteering
      }); // Render the project details page with the retrieved data
 }
 

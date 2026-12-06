@@ -489,3 +489,121 @@ main form button[type="submit"]:focus-visible {
         margin: 1rem auto;
     }
 }
+
+
+/* =========================
+   Volunteer Feature
+========================= */
+
+/* Volunteer sections */
+.volunteer-actions,
+.volunteer-projects {
+    max-width: 800px;
+    margin: 2.5rem auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Reset volunteer action forms */
+.volunteer-actions form,
+.volunteer-projects form {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* Volunteer confirmation message */
+.is-volunteering-msg {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: var(--color-soft-green);
+    color: var(--color-primary);
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Volunteer buttons */
+main form button.vol-add[type="submit"],
+main form button.vol-remove[type="submit"] {
+    margin: 0;
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* Add volunteer button */
+main form button.vol-add[type="submit"] {
+    background: var(--color-secondary);
+    color: #ffffff;
+}
+
+/* Remove volunteer button */
+main form button.vol-remove[type="submit"] {
+    background: transparent;
+    color: #b91c1c;
+    border: 1px solid #b91c1c;
+}
+
+main form button.vol-remove[type="submit"]:hover {
+    background: #fef2f2;
+    filter: none;
+}
+
+/* Dashboard volunteer list */
+.volunteer-projects ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+}
+
+/* Dashboard volunteer items */
+.volunteer-projects li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-background);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+}
+
+.volunteer-projects li:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Project links */
+.volunteer-projects li a {
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.volunteer-projects li a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive volunteer list */
+@media (max-width: 480px) {
+    .volunteer-projects li {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .volunteer-projects form button {
+        width: 100%;
+    }
+}

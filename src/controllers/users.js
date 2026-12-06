@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt'
 import { createNewUser, findUserByEmail, authenticateUser, getAllUsers } from '../models/users.js'
 import { validationResult, body} from 'express-validator';
+import {getVolunteerProjects} from '../models/volunteers.js'
     
 
 const registerUserValidation = [
@@ -82,10 +83,11 @@ const requireLogin = (req, res, next) => {
     next();
 }
 
-const showDashboard = (req, res) => {
-    const {name, email} = req.session.user;
-    const role = req.session.user.role_name;
-    res.render('dashboard', { title: 'Dashboard', name, email, role });
+const showDashboard = async (req, res) => {
+    const {name, email, user_id, role_name} = req.session.user;
+    
+    const volunteerProjects = await getVolunteerProjects(user_id);
+    res.render('dashboard', { title: 'Dashboard', name, email, role_name, volunteerProjects });
 }
 
 //Role check middleware

@@ -13,14 +13,29 @@
         <strong>Organization:</strong>
         <a href="/organizations/<%= projectDetails.organization_id %>"> <%= projectDetails.organization_name %></a>
     </p>
+    <h2>Categories</h2>
     <ul>
-        <h2>Categories</h2>
         <% categories.forEach(category => { %>
             <li>
                 <a href="/category/<%= category.category_id %>"><%= category.name %></a>
             </li>
         <% }); %>
     </ul>
+
+    <section class="volunteer-actions">
+        <% if (isLoggedIn) { %>
+            <% if (isVolunteering) { %>
+                <p class="is-volunteering-msg">You are volunteering for this project.</p>
+                <form action="/project/<%= projectDetails.project_id %>/volunteer/remove" method="POST">
+                <button type="submit" class="vol-remove">Remove</button>
+                </form>
+            <% } else { %>
+                <form action="/project/<%= projectDetails.project_id %>/volunteer" method="POST">
+                <button type="submit" class="vol-add">Volunteer for this project</button>
+                </form>
+            <% } %>
+        <% } %>
+    </section>
     
     <% if (user && user.role_name === 'admin') { %>
     <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit Project</a></p>

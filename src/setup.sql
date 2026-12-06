@@ -237,3 +237,9 @@ CREATE TABLE users (
     role_id INTEGER REFERENCES roles(role_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE project_volunteer (
+    project_id INTEGER REFERENCES service_project(project_id),
+    user_id INTEGER REFERENCES users(user_id),
+    PRIMARY KEY (project_id, user_id)
+);
